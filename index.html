@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Child of the Century – Idle Game inspired by Progress Knight</title>
+<meta name="description" content="Child of the Century is a free browser idle game inspired by Progress Knight. Born in 1900, live through WWI, the Golden Twenties, WWII and the economic miracle in Germany. Level up jobs and skills, make historic choices and rebirth. Play online in English or German.">
+<meta name="keywords" content="Progress Knight, Progress Knight alternative, idle game, incremental game, browser game, life simulation, rebirth, prestige, World War, Jahrhundertkind, Idle-Spiel">
+<link rel="canonical" href="https://vtonee.github.io/child-of-the-century/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Child of the Century – Idle Game inspired by Progress Knight">
+<meta property="og:description" content="A free idle game like Progress Knight: live through half a century of German history, from 1914 to the economic miracle.">
+<meta property="og:url" content="https://vtonee.github.io/child-of-the-century/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Child of the Century","alternateName":"Jahrhundertkind","description":"A free browser idle game inspired by Progress Knight, set in Germany from 1914 to the 1960s.","url":"https://vtonee.github.io/child-of-the-century/","genre":["Idle game","Incremental game"],"gamePlatform":"Web browser","inLanguage":["en","de"],"isAccessibleForFree":true,"applicationCategory":"Game","operatingSystem":"Any"}</script>
+<meta name="claude:search" content="Child of the Century (German: Jahrhundertkind) is an idle game in the style of Progress Knight: born in 1900, you live through World War I, hyperinflation, the Golden Twenties, the Great Depression, the Nazi dictatorship, World War II, the rubble years and the economic miracle in Germany as a civilian. Careers in labor, trade, black market, education and resistance, historical choice events, a suspicion mechanic, life's works and two prestige layers. Playable in English or German, sepia design with progress bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15120e;--panel:#1e1913;--panel2:#28211a;--line:#3b3127;--ink:#efe6d6;--mute:#a8987f;--gold:#d9a74a;--work:#c98a5a;--trade:#5aa9a0;--black:#a79483;--mind:#8fa4ff;--res:#df6f5c;--leg:#c58bd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;overflow:hidden;padding:18px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:linear-gradient(#211a12,#15120e)}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:70px}
+header .t{position:relative;max-width:1240px;margin:0 auto;padding-bottom:30px}
+header h1{font-size:clamp(26px,4vw,40px);color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:62ch}
+</style>
+<header>
+  <svg viewBox="0 0 1200 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 70V44h60V30h40v14h50V20h14V8h8v12h14v24h70V34h50v10h60V16h30v28h60V38l30-14 30 14v6h70V26h12V10h8v16h12v18h80V32h50v12h90V22h40v22h60V36h40v8h80V28h14V12h8v16h14v16h90v26z" fill="#2a2219"/>
+    <g fill="#d9a74a" opacity=".55"><rect x="190" y="30" width="5" height="6"/><rect x="420" y="26" width="5" height="6"/><rect x="760" y="40" width="5" height="5"/><rect x="1010" y="34" width="5" height="6"/></g>
+  </svg>
+  <div class="t"><h1 data-t="Jahrhundertkind|Child of the Century">Child of the Century</h1><p data-t="Geboren 1900 in einer deutschen Industriestadt. Mit 14 beginnt der Krieg – und dein Weg durch ein halbes Jahrhundert.|Born in 1900 in a German industrial town. At 14 the war begins – and with it your journey through half a century.">Born in 1900 in a German industrial town. At 14 the war begins – and with it your journey through half a century.</p></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px clamp(16px,3vw,32px)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 16px;display:grid;align-self:start;position:sticky;top:12px}
+@media(max-width:860px){aside{position:static;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}}
+.sb{display:grid;gap:7px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sb h4{font-size:13px;color:var(--gold)}
+.sb small{color:var(--mute);font-size:13px;margin-bottom:-4px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.kv>span:first-child{color:var(--mute)}.kv>:last-child{text-align:right}
+.kv.sum{border-top:1px dashed var(--line);padding-top:6px}.kv.sum b{font-size:17px}
+.thin{height:6px;background:#0005;border-radius:3px;overflow:hidden}.thin i{display:block;height:100%;width:0;background:var(--gold)}
+.thin.sus i{background:var(--res)}
+.purse{font-size:23px;font-weight:700;display:flex;flex-wrap:wrap;gap:2px 12px}
+.coin{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:currentColor;margin-right:.28em;box-shadow:inset 0 -2px 0 #0004}
+.m{white-space:nowrap}.m+.m{margin-left:.45em}
+.cK{color:#d08a4e}.cS{color:#cfd3da}.cG{color:#f0c94a}.neg{color:#ff7b6b}
+.legend{font-size:12px;color:var(--mute)}
+.bar{position:relative;background:#0005;border:1px solid var(--line);border-radius:6px;height:32px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--c,var(--gold));opacity:.35}
+.bar span{position:relative;display:block;padding:0 10px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px 0}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
+.btn:hover{border-color:var(--gold)}
+.btn.on{background:var(--gold);color:#1a1205;border-color:var(--gold);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.wide{grid-column:1/-1}
+.buffs{display:grid;gap:4px;font-size:14px}.buffs span{background:#ffffff0d;border-radius:6px;padding:3px 8px}
+</style>
+
+<div class="wrap">
+<aside>
+  <section class="sb">
+    <h4 data-t="Leben|Life">Life</h4>
+    <div class="kv"><span data-t="Datum|Date">Date</span><b id="date"></b></div>
+    <div class="kv"><span data-t="Alter|Age">Age</span><span id="age"></span></div>
+    <div class="thin"><i id="agebar"></i></div>
+    <div class="kv"><span data-t="Lebenserwartung|Life expectancy">Life expectancy</span><span id="life"></span></div>
+  </section>
+  <section class="sb">
+    <h4 data-t="Geldbeutel|Purse">Purse</h4>
+    <div class="purse" id="coins"></div>
+    <div class="kv"><span data-t="Einnahmen pro Tag|Income per day">Income per day</span><span id="inc"></span></div>
+    <div class="kv"><span data-t="Ausgaben pro Tag|Expenses per day">Expenses per day</span><span id="exp"></span></div>
+    <div class="kv sum"><span data-t="Netto pro Tag|Net per day">Net per day</span><b id="net"></b></div>
+    <div class="legend" id="curLegend"></div>
+  </section>
+  <section class="sb">
+    <h4 data-t="Zustand|Status">Status</h4>
+    <div class="kv"><span data-t="Glück|Happiness">Happiness</span><b id="happy"></b></div>
+    <div class="kv"><span data-t="Verdacht|Suspicion">Suspicion</span><span id="susT"></span></div>
+    <div class="thin sus"><i id="susbar"></i></div>
+    <div class="kv"><span data-t="Unterkunft|Housing">Housing</span><span id="home"></span></div>
+    <div class="kv"><span data-t="Zeit|Time">Time</span><span id="speed"></span></div>
+    <div class="kv" id="legBox" hidden><span data-t="Vermächtnis|Legacy">Legacy</span><b id="leg" style="color:var(--leg)"></b></div>
+  </section>
+  <section class="sb">
+    <h4 data-t="Tätigkeit|Activity">Activity</h4>
+    <small data-t="Arbeit|Job">Job</small><div class="bar" id="jb"><i id="jbar"></i><span id="jname"></span></div>
+    <small data-t="Lernen|Learning">Learning</small><div class="bar" id="sb"><i id="sbar"></i><span id="sname"></span></div>
+    <div id="fightBox" hidden><small data-t="Lebenswerk|Life's work">Life's work</small><div class="bar" style="--c:var(--res)"><i id="fbar"></i><span id="fname"></span></div></div>
+  </section>
+  <section class="sb" id="buffBox" hidden><h4 data-t="Aktive Effekte|Active effects">Active effects</h4><div class="buffs" id="buffs"></div></section>
+  <div class="ctrl">
+    <button class="btn wide" data-act="pause" id="pauseBtn">Pause</button>
+    <button class="btn" data-act="ap" id="apBtn" data-t="Auto-Beförderung|Auto-promote">Auto-promote</button>
+    <button class="btn" data-act="al" id="alBtn" data-t="Auto-Lernen|Auto-learn">Auto-learn</button>
+    <button class="btn wide" data-act="ah" id="ahBtn" data-t="Auto-Unterkunft|Auto-housing">Auto-housing</button>
+  </div>
+</aside>
+
+<style>
+main{display:grid;gap:16px;align-content:start}
+.era{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;display:grid;gap:2px}
+.era b{font:700 19px Cinzel,serif;color:var(--gold)}.era span{color:var(--mute);font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:none;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;color:var(--mute)}
+nav button.on{background:var(--panel2);color:var(--gold);border-color:var(--gold)}
+.dead{background:#3a1a14;border:1px solid var(--res);border-radius:10px;padding:14px 16px}
+.ev{background:linear-gradient(135deg,#2c2418,#2a1d1a);border:1px solid var(--gold);border-radius:12px;padding:16px;display:grid;gap:10px;animation:pop .4s}
+.ev.hist{border-color:var(--res)}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+.ev small{color:var(--mute)}.ev h3{color:var(--gold);font-size:19px}.ev p{margin:0;max-width:70ch}
+.ev .tm{height:4px;background:#0005;border-radius:2px;overflow:hidden}.ev .tm i{display:block;height:100%;background:var(--gold)}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:3px solid var(--c)}
+.cat h3{font-size:18px;color:var(--c);margin-bottom:4px}
+.cat .hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:4px 8px;border-bottom:1px solid var(--line)}
+td{padding:5px 8px;border-bottom:1px solid #ffffff0a;white-space:nowrap}
+td.nm{width:30%;padding-left:0}
+tr[data-id]{cursor:pointer}tr[data-id]:hover td{background:#ffffff08}
+tr.cur .bar{border-color:var(--c)}tr.cur .bar i{opacity:.75}tr.cur .bar span{font-weight:700}
+tr.req td{color:var(--mute);font-size:14px;white-space:normal;padding:10px 0}tr.req b{color:var(--ink)}
+input.ck{width:22px;height:22px;accent-color:var(--gold);cursor:pointer;vertical-align:middle}
+input.tg{width:80px;background:#0005;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:16px}
+tr.reached input.tg{border-color:#7fbf6a}
+.txt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.txt p{margin:0;max-width:72ch}.txt h2{font-size:22px;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px}
+.card.ok{border-color:var(--gold)}.card.no{opacity:.5}.card small{color:var(--mute)}
+.tl{display:grid;gap:6px}.tl div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:6px 10px;border-radius:8px;background:#ffffff08}
+.tl div.now{background:#d9a74a22;border:1px solid var(--gold)}.tl b{color:var(--gold)}
+.log{display:grid;gap:4px;font-size:14px;color:var(--mute)}.log b{color:var(--ink);font-weight:500}
+textarea{width:100%;min-height:90px;background:#0005;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px monospace}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);border-radius:10px;padding:10px 16px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;z-index:9}
+#toast.show{opacity:1}
+</style>
+<main>
+  <div class="era"><b id="eraName"></b><span id="eraText"></span></div>
+  <nav id="tabs">
+    <button data-tab="jobs" data-t="Arbeit|Jobs">Jobs</button>
+    <button data-tab="skills" data-t="Fähigkeiten|Skills">Skills</button>
+    <button data-tab="shop" data-t="Markt|Market">Market</button>
+    <button data-tab="boss" data-t="Lebenswerke|Life's Works">Life's Works</button>
+    <button data-tab="diary" id="diaryTab" hidden data-t="Tagebuch|Diary">Diary</button>
+    <button data-tab="legacy" id="legTab" hidden data-t="Vermächtnis|Legacy">Legacy</button>
+    <button data-tab="chron" data-t="Chronik|Chronicle">Chronicle</button>
+    <button data-tab="opts" data-t="Optionen|Settings">Settings</button>
+    <button data-tab="help" aria-label="Help">?</button>
+  </nav>
+  <div id="deadBox" class="dead" hidden data-t="Dein Leben ist zu Ende. Öffne den Tab „Tagebuch“, um deine Erinnerungen weiterzugeben.|Your life has ended. Open the Diary tab to pass on your memories."></div>
+  <div id="evBox"></div>
+  <div id="view"></div>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<style>
+#intro{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:20}
+#intro .box{background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:22px;max-width:520px;display:grid;gap:12px}
+#intro h2{color:var(--gold);font-size:22px}
+.rules{margin:0;padding-left:20px;display:grid;gap:6px}
+</style>
+<div id="intro" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="introT"><h2 id="introT"></h2><ul class="rules" id="introL"></ul>
+<div class="row"><button class="btn on" data-act="introOk" id="introOk"></button><button class="btn" data-act="introLang" id="introLang"></button></div></div></div>
+
+<script>
+{
+const TPS=20,BASE_SPEED=4,Y=365,START=14*Y,BASE_LIFE=70*Y,KEY='jahrhundertkind-save',LKEY='jahrhundertkind-lang',EV_TIME=45;
+let LANG='en';try{LANG=localStorage.getItem(LKEY)||'en'}catch(e){}
+const tr=(de,en)=>LANG==='en'?en:de;
+const N=a=>Array.isArray(a)?(LANG==='en'?a[1]:a[0]):a;
+
+const DEF=[],E={};
+const J=(id,name,cat,base,inc,req)=>DEF.push({id,name,kind:'job',cat,base,inc,req});
+const K=(id,name,cat,e,desc,req)=>DEF.push({id,name,kind:'skill',cat,base:100,e,desc,req});
+const P=(id,name,cost,happy,req)=>DEF.push({id,name,kind:'prop',cat:'prop',cost,happy,req});
+const I=(id,name,cost,desc,req)=>DEF.push({id,name,kind:'item',cat:'item',cost,desc,req});
+
+/* unit: pfennig */
+J('errand',['Laufbursche','Errand boy'],'work',50,3,[]);
+J('helper',['Hilfsarbeiter','Laborer'],'work',120,7,[['errand',10]]);
+J('factory',['Fabrikarbeiter','Factory worker'],'work',300,14,[['helper',10],['strength',15]]);
+J('fore',['Vorarbeiter','Foreman'],'work',800,30,[['factory',10],['dili',30]]);
+J('master',['Handwerksmeister','Master craftsman'],'work',2000,70,[['fore',10],['craft',60]]);
+J('works',['Werkmeister','Works manager'],'work',6000,160,[['master',10],['craft',150]]);
+J('plant',['Betriebsleiter','Plant director'],'work',2e4,400,[['works',10],['lead',200]]);
+J('maker',['Fabrikant','Manufacturer'],'work',2e5,1500,[['plant',10],['lead',500],['calc',300]]);
+J('peddler',['Hausierer','Peddler'],'trade',200,6,[['talk',5]]);
+J('clerk',['Ladengehilfe','Shop assistant'],'trade',2e3,40,[['peddler',10],['calc',25]]);
+J('grocer',['Krämer','Grocer'],'trade',2e4,150,[['clerk',10],['talk',50]]);
+J('merch',['Kaufmann','Merchant'],'trade',2e5,500,[['grocer',10],['calc',120]]);
+J('whole',['Großhändler','Wholesaler'],'trade',2e6,1800,[['merch',10],['talk',200]]);
+J('entre',['Unternehmer','Entrepreneur'],'trade',2e7,6000,[['whole',10],['lead',400]]);
+J('tycoon',['Industrieller','Industrialist'],'trade',2e8,25000,[['entre',10],['calc',800],['lead',800]]);
+J('hoard',['Hamsterer','Hoarder'],'black',1e3,25,[['cunning',10]]);
+J('swind',['Schieber','Racketeer'],'black',1e4,120,[['hoard',10],['hide',40]]);
+J('dealer',['Schwarzhändler','Black marketeer'],'black',1e5,600,[['swind',10],['talk',120]]);
+J('fence',['Hehler','Fence'],'black',1e6,3000,[['dealer',10],['calc',250]]);
+J('king',['Schieberkönig','Black market king'],'black',1e7,15000,[['fence',10],['cunning',400]]);
+J('tutor',['Hilfslehrer','Assistant teacher'],'mind',1e5,100,[['edu',200],['calm',200]]);
+J('journ',['Journalist','Journalist'],'mind',1e6,900,[['tutor',10],['edu',400]]);
+J('engin',['Ingenieur','Engineer'],'mind',1e7,7000,[['journ',10],['edu',700]]);
+J('doctor',['Arzt','Doctor'],'mind',1e8,4e4,[['engin',10],['edu',1000]]);
+J('prof',['Professor','Professor'],'mind',1e10,2.5e5,[['doctor',10],['edu',1500]]);
+J('nobel',['Nobelpreisträger','Nobel laureate'],'mind',1e12,1.2e6,[['prof',10],['edu',2000]]);
+J('voice',['Stimme des Jahrhunderts','Voice of the Century'],'mind',1e14,8e6,[['nobel',10],['edu',3000],['family',500]]);
+J('leaflet',['Flugblattverteiler','Leaflet distributor'],'res',5e3,10,[['year',1933],['courage',20]]);
+J('courier',['Kurier','Courier'],'res',5e4,40,[['leaflet',10],['hide',60]]);
+J('forger',['Passfälscher','Passport forger'],'res',5e5,200,[['courier',10],['craft',200]]);
+J('escape',['Fluchthelfer','Escape helper'],'res',5e6,800,[['forger',10],['courage',300]]);
+J('net',['Netzwerkleiter','Network leader'],'res',5e7,3000,[['escape',10],['lead',600]]);
+
+K('focus',['Konzentration','Concentration'],'fund',.01,['Skill-XP','Skill XP'],[]);
+K('dili',['Fleiß','Diligence'],'fund',.01,['Arbeits-XP','Job XP'],[['focus',5]]);
+K('thrift',['Sparsamkeit','Thrift'],'fund','red',['Ausgaben','Expenses'],[['focus',20]]);
+K('calm',['Gelassenheit','Composure'],'fund',.01,['Glück','Happiness'],[['focus',30],['dili',20]]);
+K('strength',['Kraft','Strength'],'body',.01,['Lohn Arbeit','Labor pay'],[]);
+K('craft',['Handwerk','Craftsmanship'],'body',.01,['XP Arbeit','Labor XP'],[['strength',20]]);
+K('tough',['Zähigkeit','Toughness'],'body',.004,['Lebenserwartung','Life expectancy'],[['strength',40]]);
+K('health',['Gesundheitslehre','Medical knowledge'],'body',.004,['Lebenserwartung','Life expectancy'],[['doctor',10]]);
+K('talk',['Redegewandtheit','Eloquence'],'social',.01,['Lohn Handel','Trade pay'],[['focus',10]]);
+K('calc',['Rechnen','Arithmetic'],'social',.01,['XP Handel','Trade XP'],[['focus',20]]);
+K('lead',['Führung','Leadership'],'social',.005,['Lohn aller Berufe','Pay of all jobs'],[['talk',100],['dili',100]]);
+K('cunning',['Gerissenheit','Cunning'],'surv',.01,['Lohn Schwarzmarkt','Black market pay'],[['dili',30]]);
+K('hide',['Unauffälligkeit','Inconspicuousness'],'surv','red',['Verdacht','Suspicion'],[['cunning',20]]);
+K('courage',['Mut','Courage'],'surv',.01,['XP Widerstand','Resistance XP'],[['calm',50]]);
+K('fore2',['Weitsicht','Foresight'],'surv',.02,['Ereignis-Boni','Event bonuses'],[['calm',80]]);
+K('edu',['Bildung','Education'],'mindS',.01,['XP Bildung','Education XP'],[['focus',100],['calm',100]]);
+K('routine',['Routine','Routine'],'mindS',.005,['Spieltempo','Game speed'],[['engin',10]]);
+K('wisdom',['Lebensweisheit','Life wisdom'],'mindS',.004,['Lebenserwartung','Life expectancy'],[['nobel',500]]);
+K('family',['Familiensinn','Family spirit'],'legS',.01,['Alle XP','All XP'],[['leg',1]]);
+K('heir',['Erbe','Inheritance'],'legS',.01,['Vermächtnis-Gewinn','Legacy gain'],[['leg',1]]);
+K('modest',['Bescheidenheit','Modesty'],'legS','red',['Ausgaben','Expenses'],[['leg',1]]);
+K('trad',['Tradition','Tradition'],'legS',.01,['Alle XP','All XP'],[['leg',25]]);
+K('roots',['Ahnenwissen','Ancestral wisdom'],'legS',.01,['Vermächtnis-Gewinn','Legacy gain'],[['leg',75]]);
+K('fortune',['Familienvermögen','Family fortune'],'legS',.002,['Lohn','Pay'],[['leg',500]]);
+
+P('none',['Notquartier','Emergency shelter'],0,1,[]);
+P('lodger',['Schlafgänger-Platz','Lodger’s bed'],12,1.4,[]);
+P('room',['Hinterhofkammer','Backyard room'],90,2,[['$',1e3]]);
+P('flat',['Mietwohnung','Rented flat'],600,3.2,[['$',1e4]]);
+P('cottage',['Arbeiterhäuschen','Worker’s cottage'],3000,6,[['$',1e5]]);
+P('bourg',['Bürgerwohnung','Bourgeois apartment'],25000,12,[['$',1e6]]);
+P('villa',['Stadtvilla','Town villa'],3e5,25,[['$',2.5e7]]);
+P('estate',['Gutshof','Country estate'],5e6,60,[['$',5e8]]);
+P('manor',['Landsitz am See','Lakeside manor'],1e8,150,[['$',1e11]]);
+I('reader',['Lesebuch','Reader'],10,['×1,5 Skill-XP','×1.5 Skill XP'],[]);
+I('bike',['Fahrrad','Bicycle'],50,['×2 XP Handel','×2 Trade XP'],[['$',1e4]]);
+I('tools',['Werkzeugkasten','Toolbox'],150,['×2 XP Arbeit','×2 Labor XP'],[['$',5e4]]);
+I('radio',['Radiogerät','Radio set'],400,['×1,5 Glück','×1.5 Happiness'],[['$',2e5]]);
+I('typew',['Schreibmaschine','Typewriter'],5000,['×3 XP Bildung','×3 Education XP'],[['$',2e6]]);
+I('lex',['Konversationslexikon','Encyclopedia'],3e4,['×2 Skill-XP','×2 Skill XP'],[['$',2e7]]);
+I('car',['Automobil','Automobile'],5e5,['×2 Arbeits-XP','×2 Job XP'],[['$',5e8]]);
+I('lib',['Privatbibliothek','Private library'],5e6,['×2 Skill-XP','×2 Skill XP'],[['$',1e10]]);
+for(const d of DEF)E[d.id]=d;
+const nm=id=>N(E[id].name);
+
+const CATS={
+  jobs:[['work',['Arbeit','Labor'],'--work',['Handwerk und Fabrik – der sichere Weg.','Crafts and factory – the safe path.']],
+        ['trade',['Handel','Trade'],'--trade',['Kaufen, verkaufen, aufsteigen. Blüht in guten Zeiten.','Buy, sell, climb. Thrives in good times.']],
+        ['black',['Schwarzmarkt','Black market'],'--black',['In Krisen sehr lukrativ, sonst kaum. Erhöht den Verdacht.','Very lucrative in crises, barely otherwise. Raises suspicion.']],
+        ['mind',['Bildung','Education'],'--mind',['Langsam, aber am Ende unschlagbar.','Slow, but unbeatable in the end.']],
+        ['res',['Widerstand','Resistance'],'--res',['Ab 1933. Hilft Verfolgten – und ist bis 1945 lebensgefährlich: der Verdacht steigt schnell.','From 1933. Helps the persecuted – and is mortally dangerous until 1945: suspicion rises fast.']]],
+  skills:[['fund',['Grundlagen','Basics'],'--gold'],['body',['Körper','Body'],'--work'],['social',['Umgang','Social'],'--trade'],['surv',['Überleben','Survival'],'--res'],['mindS',['Geist','Mind'],'--mind'],['legS',['Vermächtnis-Künste','Legacy arts'],'--leg']]
+};
+const catColor=c=>[...CATS.jobs,...CATS.skills].find(x=>x[0]===c)[2];
+
+const ERAS=[
+  [1914,['Kaiserreich','German Empire'],['Die letzten Friedensmonate. Alles geht seinen gewohnten Gang.','The last months of peace. Life goes on as usual.'],{}],
+  [1914.58,['Erster Weltkrieg','First World War'],['Rüstungsarbeit ist gefragt, Lebensmittel werden knapp, der Schwarzmarkt blüht.','Armament work is in demand, food grows scarce, the black market thrives.'],{black:3,work:1.2,trade:.8,mind:.8,happy:.7}],
+  [1918.86,['Inflationszeit','Inflation Era'],['Die junge Republik kämpft. Das Geld verliert jeden Monat an Wert.','The young republic struggles. Money loses value every month.'],{black:2,trade:.7,happy:.8}],
+  [1924,['Goldene Zwanziger','Golden Twenties'],['Neue Mark, neuer Mut: Handel, Kultur und Bildung blühen auf.','New money, new courage: trade, culture and education flourish.'],{black:.5,trade:1.5,mind:1.3,happy:1.3}],
+  [1929.82,['Weltwirtschaftskrise','Great Depression'],['Banken brechen zusammen, Millionen sind arbeitslos.','Banks collapse, millions are unemployed.'],{black:1.5,work:.6,trade:.6,happy:.7}],
+  [1933.08,['NS-Diktatur','Nazi Dictatorship'],['Parteien verboten, Andersdenkende und Juden verfolgt. Widerstand ist lebensgefährlich.','Parties banned, dissidents and Jews persecuted. Resistance is mortally dangerous.'],{black:.7,mind:.7,happy:.8,sus:1}],
+  [1939.67,['Zweiter Weltkrieg','Second World War'],['Lebensmittelkarten, Verdunkelung, später Bombennächte.','Ration cards, blackouts, later the nights of bombing.'],{black:3,work:1.2,trade:.6,mind:.7,happy:.6,sus:1}],
+  [1945.35,['Trümmerjahre','Rubble Years'],['Die Städte liegen in Schutt. Zigaretten sind mehr wert als Geld.','The cities lie in ruins. Cigarettes are worth more than money.'],{black:4,work:.5,trade:.4,happy:.7}],
+  [1948.47,['Wirtschaftswunder','Economic Miracle'],['Die D-Mark ist da. Wer anpackt, kommt voran.','The Deutsche Mark has arrived. Those who work hard get ahead.'],{black:.3,work:1.5,trade:2,mind:1.5,happy:1.3}],
+  [1967,['Neue Zeiten','New Times'],['Eine neue Generation stellt Fragen. Wissen zählt mehr denn je.','A new generation asks questions. Knowledge counts more than ever.'],{black:.3,trade:1.5,mind:2,happy:1.2}]
+];
+
+const WORKS=[
+  ['soup',['Suppenküche im Viertel','Neighborhood soup kitchen'],['Warme Mahlzeiten für die, die nichts haben.','Hot meals for those who have nothing.'],300,'job',1.25,['×1,25 Arbeits-XP','×1.25 Job XP']],
+  ['coop',['Genossenschaft gründen','Found a cooperative'],['Gemeinsam einkaufen, gemeinsam stark.','Buy together, stand together.'],1e4,'income',1.5,['×1,5 Einkommen','×1.5 Income']],
+  ['school',['Abendschule für Arbeiterkinder','Night school for workers’ children'],['Bildung für alle, nicht nur für die Reichen.','Education for everyone, not just the rich.'],3e5,'all',1.25,['×1,25 alle XP','×1.25 All XP']],
+  ['paper',['Heimliche Zeitung','Secret newspaper'],['Wahre Nachrichten, wenn alle anderen lügen.','True news when everyone else lies.'],1e7,'life',1.15,['×1,15 Lebenserwartung','×1.15 Life expectancy']],
+  ['route',['Fluchtroute in die Schweiz','Escape route to Switzerland'],['Menschen in Sicherheit bringen.','Bringing people to safety.'],5e8,'skill',2,['×2 Skill-XP','×2 Skill XP']],
+  ['rebuild',['Wiederaufbau des Viertels','Rebuilding the neighborhood'],['Aus Trümmern wieder ein Zuhause machen.','Turning rubble back into a home.'],3e10,'happy',1.5,['×1,5 Glück','×1.5 Happiness']],
+  ['found',['Stiftung „Nie wieder“','Foundation “Never Again”'],['Damit niemand vergisst, was geschehen ist.','So that no one forgets what happened.'],2e12,'all',2,['×2 alle XP','×2 All XP']],
+  ['century',['Ein Jahrhundert','A Century'],['Dein Lebenswerk ist vollendet. Dein Name bleibt.','Your life’s work is complete. Your name remains.'],1e14,'win',1,['Der Sieg','Victory']]
+].map(([id,name,txt,hp,k,m,desc])=>({id,name,txt,hp,k,m,desc}));
+const REGEN=.01;
+
+const UPS=[
+  ['soul',['Familienweisheit','Family wisdom'],['×1,25 alle XP pro Stufe','×1.25 all XP per level'],1,3],
+  ['gold',['Erbstück','Heirloom'],['×1,5 Einkommen pro Stufe','×1.5 income per level'],2,3],
+  ['youth',['Gute Gene','Good genes'],['+5 % Lebenserwartung pro Stufe','+5% life expectancy per level'],5,4],
+  ['war',['Zusammenhalt','Solidarity'],['×2 Tatkraft pro Stufe','×2 drive per level'],3,3],
+  ['mem',['Erinnerungskultur','Culture of remembrance'],['+50 % Bonus aus Max-Leveln pro Stufe','+50% bonus from max levels per level'],4,3],
+  ['start',['Sparbuch','Savings book'],['Jedes Leben beginnt mit mehr Geld','Every life starts with more money'],2,5]
+].map(([id,name,desc,b,f])=>({id,name,desc,b,f}));
+const upCost=u=>Math.round(u.b*Math.pow(u.f,S.up[u.id]||0));
+
+const RULES=[
+ ['Klicke auf einen <b>Beruf</b>, um darin zu arbeiten, und auf eine <b>Fähigkeit</b>, um sie zu lernen.','Click a <b>job</b> to work in it and a <b>skill</b> to learn it.'],
+ ['Unter jeder Liste steht, was du für die nächste Freischaltung brauchst.','Below each list you see what the next unlock requires.'],
+ ['Unterkunft und Besitz kosten täglich Geld. Wer pleite geht, verliert alles.','Housing and belongings cost money every day. Go broke and you lose everything.'],
+ ['Ereignisse tauchen regelmäßig auf – entscheide, bevor die Zeit abläuft.','Events pop up regularly – decide before the timer runs out.'],
+ ['Schwarzmarkt und Widerstand erhöhen den <b>Verdacht</b>. Bei 100 % wirst du verhaftet.','Black market and resistance raise <b>suspicion</b>. At 100% you are arrested.'],
+ ['Ab 50 kannst du im Tab <b>Tagebuch</b> ein neues, stärkeres Leben beginnen.','From age 50 you can start a new, stronger life in the <b>Diary</b> tab.']];
+const RULES2=[
+ ['<b>Lebenswerke</b> laufen neben der Arbeit und geben dauerhafte Boni.','<b>Life\u2019s works</b> run alongside your job and give permanent bonuses.'],
+ ['<b>Auto-Lernen</b>: Fähigkeiten in der Spalte „Auto“ anhaken und ein Ziel-Level setzen.','<b>Auto-learn</b>: tick skills in the “Auto” column and set a target level.'],
+ ['Jede Epoche ändert die Löhne – achte auf „Epoche: Lohn ×…“.','Every era changes pay – watch for “Era: pay ×…”.'],
+ ['Ab 90 schreibst du eine <b>Familienchronik</b> für Vermächtnis und dauerhafte Verbesserungen.','From age 90 you can write a <b>family chronicle</b> for legacy and permanent upgrades.']];
+const fresh=()=>({intro:false,coins:0,days:START,leg:0,legTotal:0,up:{},paused:false,job:'errand',skill:'focus',prop:'none',items:[],lv:{},unl:[],r1:0,r2:0,ap:false,al:false,ah:false,tab:'jobs',dead:false,gs:1,tgt:{},sel:{},buffs:[],ev:null,evLeft:0,nextEv:START+200,evCount:0,hist:[],sus:0,fight:false,bhp:null,beaten:[],ach:[],log:[],won:false,arrests:0});
+let S=fresh(),U;
+function initLv(){for(const d of DEF)if(d.kind==='job'||d.kind==='skill')S.lv[d.id]=S.lv[d.id]||{l:0,x:0,m:0}}
+function defaultUnl(){U=new Set(DEF.filter(d=>!d.req.length).map(d=>d.id))}
+
+/* ---------- time & era ---------- */
+const yf=()=>1914+(S.days-START)/Y;
+const MONTHS={de:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const dateText=()=>{const v=yf(),y=Math.floor(v);return MONTHS[LANG][Math.min(11,Math.floor((v-y)*12))]+' '+y};
+const era=()=>{let e=ERAS[0];for(const x of ERAS)if(yf()>=x[0])e=x;return e};
+const em=k=>era()[3][k]??1;
+const cur=()=>yf()<1923.9?['Mark','M']:yf()<1948.47?['Reichsmark','RM']:['D-Mark','DM'];
+
+/* ---------- formulas ---------- */
+const L=id=>S.lv[id].l;
+const has=(id,v)=>S.items.includes(id)?v:1;
+const buff=k=>S.buffs.filter(b=>b.k===k).reduce((a,b)=>a*b.m,1);
+const trophy=k=>WORKS.filter(b=>b.k===k&&S.beaten.includes(b.id)).reduce((a,b)=>a*b.m,1);
+const up=id=>S.up[id]||0;
+function eff(id){const d=E[id],l=L(id);if(d.e==='red')return Math.max(.1,1-Math.log(l+1)/Math.log(7)/10);return 1+d.e*l}
+const happiness=()=>eff('calm')*has('radio',1.5)*E[S.prop].happy*buff('happy')*trophy('happy')*em('happy');
+const allXp=()=>happiness()*eff('family')*eff('trad')*buff('all')*trophy('all')*(1+.03*S.ach.length)*Math.pow(1.25,up('soul'));
+const maxMult=id=>1+S.lv[id].m/10*(1+.5*up('mem'));
+function jobXp(id){const c=E[id].cat;return 10*allXp()*eff('dili')*has('car',2)*buff('job')*trophy('job')*maxMult(id)*
+  (c==='work'?eff('craft')*has('tools',2):1)*(c==='trade'?eff('calc')*has('bike',2):1)*(c==='mind'?eff('edu')*has('typew',3):1)*(c==='res'?eff('courage')*buff('res'):1)*(c==='black'?buff('black'):1)}
+function skillXp(id){const c=E[id].cat;return 10*allXp()*eff('focus')*has('reader',1.5)*has('lex',2)*has('lib',2)*buff('skill')*trophy('skill')*maxMult(id)*
+  (c==='mindS'?has('typew',3):1)*(c==='legS'?Math.max(1,S.legTotal):1)}
+function income(id){const c=E[id].cat;return E[id].inc*(1+Math.log10(L(id)+1))*(c==='work'?eff('strength'):1)*(c==='trade'?eff('talk'):1)*(c==='black'?eff('cunning'):1)*
+  eff('lead')*eff('fortune')*em(c)*buff('income')*trophy('income')*Math.pow(1.5,up('gold'))}
+const expFor=(prop,items)=>(E[prop].cost+items.reduce((a,i)=>a+E[i].cost,0))*eff('thrift')*eff('modest');
+const expenses=()=>expFor(S.prop,S.items);
+const speed=()=>BASE_SPEED*eff('routine');
+const lifespan=()=>BASE_LIFE*eff('tough')*eff('health')*eff('wisdom')*trophy('life')*(1+.05*up('youth'));
+const sumLv=()=>Object.values(S.lv).reduce((a,o)=>a+o.l,0);
+const power=()=>Math.pow(sumLv(),1.5)*eff('lead')*eff('courage')*Math.pow(2,up('war'))*buff('power');
+const legGain=()=>Math.max(1,Math.floor(Math.pow(sumLv()/250,1.1)*eff('heir')*eff('roots')));
+const maxXp=id=>E[id].base*(L(id)+1)*Math.pow(1.01,L(id));
+const nextWork=()=>WORKS.find(b=>!S.beaten.includes(b.id));
+function susRate(){const c=E[S.job].cat;let r=-.05;if(c==='black')r=.03*(em('sus')>1||em('black')>1?1.5:1);if(c==='res'&&em('sus')>1)r=.06;return r>0?r*eff('hide'):r}
+const escChance=()=>Math.min(.95,.3+.3*(1-eff('hide'))*2.5);
+
+function met(r){const [k,v]=r;if(k==='$')return S.coins>=v;if(k==='leg')return S.legTotal>=v;if(k==='year')return yf()>=v;return L(k)>=v}
+let dirty=true;
+function checkUnlocks(){for(const d of DEF)if(!U.has(d.id)&&d.req.every(met)){U.add(d.id);dirty=true}}
+function addXp(id,v){const o=S.lv[id];o.x+=v;let n=0;while(o.x>=maxXp(id)&&n++<2000){o.x-=maxXp(id);o.l++}}
+function log(m){S.log.unshift({d:dateText(),m});S.log.length=Math.min(S.log.length,50)}
+
+/* ---------- events ---------- */
+const take=p=>{const v=S.coins*p;S.coins-=v;return v};
+function addBuff(k,m,days,n){if(m>1)m=1+(m-1)*eff('fore2');S.buffs.push({k,m,u:S.days+days,n})}
+const pct=p=>Math.round(p*100)+(LANG==='en'?'%':' %');
+const yr=(a,b)=>yf()>=a&&yf()<b;
+const jc=()=>E[S.job].cat;
+const susUp=v=>{S.sus=Math.min(100,S.sus+v)};
+function arrest(){S.arrests++;S.sus=30;take(.5);S.lv[S.job].x=0;
+  if(jc()==='res'){S.days+=Y;S.job='errand';addBuff('happy',.5,2*Y,tr('Haft','Imprisonment'));return tr('Verhaftet. Nach einem Jahr Haft kommst du frei – gebrochen, aber am Leben. Die Hälfte deines Geldes ist weg.','Arrested. After a year in prison you are released – broken, but alive. Half your money is gone.')}
+  S.job='errand';return tr('Erwischt! Geldstrafe: die Hälfte deines Geldes. Du fängst als Laufbursche neu an.','Caught! The fine is half your money. You start over as an errand boy.')}
+const BOMB=()=>{if(Math.random()<.3){S.prop='none';S.items=[];return tr('Ausgebombt. Deine Wohnung und alle Gegenstände sind verloren.','Bombed out. Your home and all your belongings are lost.')}return tr('Du überlebst die Nacht im Keller. Das Haus steht noch.','You survive the night in the cellar. The house is still standing.')};
+
+const HIST=[
+ {id:'h14',at:1914.58,t:['August 1914: Krieg!','August 1914: War!'],x:['Das Kaiserreich erklärt Russland und Frankreich den Krieg. Auf den Plätzen jubeln viele – in den Küchen haben viele Angst.','The Empire declares war on Russia and France. Many cheer in the squares – many are afraid in their kitchens.'],o:[[['Weiterleben','Carry on'],()=>tr('Der Krieg beginnt.','The war begins.')]]},
+ {id:'h16',at:1916.9,t:['Der Steckrübenwinter','The Turnip Winter'],x:['Die Kartoffelernte ist missraten. Es gibt fast nur noch Steckrüben – zum Frühstück, Mittag und Abend.','The potato harvest has failed. There is almost nothing but turnips – for breakfast, lunch and dinner.'],o:[
+   [['Durchhalten','Endure'],()=>(addBuff('happy',.6,Y,tr('Hunger','Hunger')),tr('Ein bitterer Winter: Glück ×0,6 für ein Jahr.','A bitter winter: happiness ×0.6 for a year.'))],
+   [['Hamstern aufs Land fahren','Go foraging in the countryside'],()=>(susUp(20),tr('Du kommst mit Kartoffeln zurück. Der Verdacht steigt.','You come back with potatoes. Suspicion rises.'))]],def:0},
+ {id:'h17',at:1917.3,t:['Der Einberufungsbefehl','The Draft Notice'],x:['Ein Brief vom Bezirkskommando. Du sollst dich in einer Woche melden.','A letter from the district command. You are to report in one week.'],o:[
+   [['An die Front','Go to the front'],()=>(addBuff('happy',.5,2*Y,tr('Kriegserlebnis','War trauma')),addBuff('job',.5,Y,tr('Kriegsdienst','Military service')),tr('Du überlebst das letzte Kriegsjahr – gezeichnet, aber lebendig.','You survive the last year of the war – scarred, but alive.'))],
+   [()=>tr('Unabkömmlich in der Rüstung','Exempt for armament work')+(U.has('factory')?'':tr(' (braucht Fabrikarbeiter)',' (needs Factory worker)')),()=>U.has('factory')?(addBuff('happy',.8,Y,tr('Doppelschichten','Double shifts')),tr('Du bleibst in der Fabrik. Doppelschichten, aber zu Hause.','You stay at the factory. Double shifts, but at home.')):(addBuff('happy',.5,2*Y,tr('Kriegserlebnis','War trauma')),tr('Ohne Facharbeiterstelle gilt das nicht. Du musst an die Front.','Without a skilled job that doesn’t count. You must go to the front.'))]],def:0},
+ {id:'h18',at:1918.86,t:['November 1918: Der Krieg ist aus','November 1918: The War Is Over'],x:['Waffenstillstand. Der Kaiser dankt ab, die Republik wird ausgerufen.','Armistice. The Kaiser abdicates, the republic is proclaimed.'],o:[[['Aufatmen','Breathe again'],()=>(addBuff('happy',1.3,Y,tr('Frieden','Peace')),tr('Frieden! Glück ×1,3 für ein Jahr.','Peace! Happiness ×1.3 for a year.'))]]},
+ {id:'h23',at:1923.7,t:['Hyperinflation','Hyperinflation'],x:['Ein Brot kostet morgens Millionen und abends Milliarden. Wer Geld hat, muss es sofort loswerden.','A loaf of bread costs millions in the morning and billions by evening. Whoever has money must spend it at once.'],o:[
+   [['Sofort alles in Sachwerte tauschen','Convert everything into goods now'],()=>(take(.4),tr('Du rettest 60 % deines Vermögens in Sachwerte.','You save 60% of your wealth in goods.'))],
+   [['Abwarten, es wird schon besser','Wait, it will get better'],()=>(take(.99),tr('Dein Erspartes ist nichts mehr wert.','Your savings are worthless.'))]],def:1},
+ {id:'h29',at:1929.82,t:['Der Schwarze Freitag','Black Friday'],x:['Die New Yorker Börse bricht zusammen. Deutsche Banken wanken, Kredite werden zurückgefordert.','The New York stock exchange crashes. German banks totter, loans are called in.'],o:[
+   [['Geld von der Bank abheben (15 %)','Withdraw your money (15%)'],()=>(take(.15),tr('Du stehst Stunden in der Schlange, aber du hast dein Geld.','You queue for hours, but you have your money.'))],
+   [['Der Bank vertrauen (50 %)','Trust the bank (50%)'],()=>Math.random()<.5?tr('Deine Bank übersteht die Krise.','Your bank survives the crisis.'):(take(.6),tr('Deine Bank ist pleite. 60 % deines Geldes sind weg.','Your bank fails. 60% of your money is gone.'))]],def:1},
+ {id:'h33',at:1933.08,t:['30. Januar 1933','30 January 1933'],x:['Hitler wird Reichskanzler. Bald werden Parteien und Gewerkschaften verboten, Andersdenkende verhaftet, Juden aus dem öffentlichen Leben gedrängt.','Hitler becomes chancellor. Soon parties and trade unions are banned, dissidents arrested, Jews pushed out of public life.'],o:[
+   [['Den Kopf unten halten','Keep your head down'],()=>tr('Du schweigst – wie so viele.','You stay silent – like so many.')],
+   [['Heimlich Gleichgesinnte suchen','Secretly seek like-minded people'],()=>(susUp(15),addBuff('res',2,2*Y,tr('Entschlossen','Determined')),tr('Du findest Menschen, die nicht schweigen wollen. Widerstands-XP ×2 für zwei Jahre.','You find people who refuse to stay silent. Resistance XP ×2 for two years.'))]],def:0},
+ {id:'h38',at:1938.86,t:['November 1938','November 1938'],x:['In der Nacht brennen die Synagogen. Der Laden deiner jüdischen Nachbarn, Familie Rosen, ist zerschlagen. Am Morgen stehen sie vor den Scherben.','During the night the synagogues burn. The shop of your Jewish neighbors, the Rosen family, has been smashed. In the morning they stand among the shards.'],o:[
+   [['Wegsehen','Look away'],()=>(addBuff('happy',.8,2*Y,tr('Scham','Shame')),tr('Du gehst vorbei. Das Bild verfolgt dich.','You walk past. The image haunts you.'))],
+   [['Heimlich helfen','Help in secret'],()=>(susUp(25),addBuff('res',2,2*Y,tr('Mitmenschlichkeit','Humanity')),tr('Du bringst ihnen nachts Essen und Geld. Gefährlich – aber richtig.','You bring them food and money at night. Dangerous – but right.'))]],def:0},
+ {id:'h39',at:1939.67,t:['September 1939: Wieder Krieg','September 1939: War Again'],x:['Deutschland überfällt Polen. Lebensmittel gibt es ab sofort nur noch auf Karten.','Germany invades Poland. From now on, food is available only with ration cards.'],o:[[['Weiterleben','Carry on'],()=>tr('Der zweite Krieg deines Lebens beginnt.','The second war of your life begins.')]]},
+ {id:'h45',at:1945.35,t:['8. Mai 1945','8 May 1945'],x:['Der Krieg in Europa ist vorbei. Die Diktatur ist besiegt, die Städte liegen in Trümmern. Man nennt es die Stunde Null.','The war in Europe is over. The dictatorship is defeated, the cities lie in ruins. People call it Zero Hour.'],o:[[['Neu anfangen','Start again'],()=>{take(.3);if(S.prop!=='none'&&Math.random()<.5){S.prop='none';return tr('Frieden – aber deine Wohnung ist zerstört. Du beginnst im Notquartier.','Peace – but your home is destroyed. You start over in an emergency shelter.')}addBuff('happy',1.2,Y,tr('Frieden','Peace'));return tr('Frieden. Du hast überlebt.','Peace. You survived.')}]]},
+ {id:'h48',at:1948.47,t:['Juni 1948: Die Währungsreform','June 1948: The Currency Reform'],x:['Über Nacht wird die Reichsmark wertlos. Jeder bekommt 40 D-Mark Kopfgeld, Ersparnisse werden 100 zu 6,5 umgestellt. Am Montag sind die Schaufenster voll.','Overnight the Reichsmark becomes worthless. Everyone receives 40 Deutsche Marks, savings are converted at 100 to 6.5. On Monday the shop windows are full.'],o:[[['D-Mark in Empfang nehmen','Collect your Deutsche Marks'],()=>{S.coins=S.coins*.065+4000;return tr('Du hast jetzt D-Mark in der Tasche.','You now have Deutsche Marks in your pocket.')}]]},
+ {id:'h49',at:1949.39,t:['Mai 1949: Das Grundgesetz','May 1949: The Basic Law'],x:['Die Bundesrepublik wird gegründet. Die Würde des Menschen ist unantastbar.','The Federal Republic is founded. Human dignity shall be inviolable.'],o:[[['Neubeginn','A new beginning'],()=>(addBuff('happy',1.3,2*Y,tr('Neubeginn','New beginning')),tr('Glück ×1,3 für zwei Jahre.','Happiness ×1.3 for two years.'))]]}
+];
+const EVENTS=[
+ {id:'uncle',t:['Brief aus Amerika','A Letter from America'],x:['Dein Onkel aus Milwaukee schreibt – und im Umschlag steckt Geld.','Your uncle in Milwaukee writes – and there is money in the envelope.'],c:()=>true,o:[[['Öffnen','Open it'],()=>{S.coins+=Math.max(50,income(S.job)*60);return tr('Du erhältst das Einkommen von 60 Tagen.','You receive 60 days’ worth of income.')}]],def:0},
+ {id:'cards',t:['Skatrunde in der Eckkneipe','Card Game at the Corner Pub'],x:['Ein Fremder will um Geld spielen. Doppelt oder nichts.','A stranger wants to play for money. Double or nothing.'],c:()=>S.coins>100,o:[
+   [['Ablehnen','Decline'],()=>tr('Du trinkst dein Bier aus und gehst.','You finish your beer and leave.')],
+   [['25 % setzen (50 %)','Bet 25% (50%)'],()=>{const s=take(.25);if(Math.random()<.5){S.coins+=s*2;return tr('Gewonnen!','You win!')}return tr('Verloren. Der Fremde grinst.','You lose. The stranger grins.')}]]},
+ {id:'teacher',t:['Ein alter Lehrer','An Old Teacher'],x:['Dein früherer Lehrer bietet dir abends Unterricht an.','Your former teacher offers you lessons in the evenings.'],c:()=>true,o:[[['Ablehnen','Decline'],()=>tr('Er nickt verständnisvoll.','He nods understandingly.')],[['Annehmen','Accept'],()=>(addBuff('skill',3,Y/2,tr('Nachhilfe','Tutoring')),tr('Skill-XP ×3 für ein halbes Jahr.','Skill XP ×3 for half a year.'))]]},
+ {id:'fair',t:['Rummel auf dem Festplatz','The Fair Is in Town'],x:['Karussell, Schießbude, gebrannte Mandeln.','Carousel, shooting gallery, roasted almonds.'],c:()=>!yr(1939.67,1948.5),o:[[['Hingehen (5 %)','Go (5%)'],()=>(take(.05),addBuff('happy',2,Y,tr('Rummel','Fair')),tr('Glück ×2 für ein Jahr.','Happiness ×2 for a year.'))],[['Weiterarbeiten','Keep working'],()=>(addBuff('job',1.5,Y/2,tr('Pflichtbewusst','Dutiful')),tr('Arbeits-XP ×1,5 für ein halbes Jahr.','Job XP ×1.5 for half a year.'))]]},
+ {id:'flu',t:['Grippewelle','Flu Epidemic'],x:['In der Straße liegen viele krank. Der Arzt nimmt nur gegen Vorkasse.','Many on your street are sick. The doctor only comes if paid up front.'],c:()=>S.coins>50,o:[[['Arzt bezahlen (15 %)','Pay the doctor (15%)'],()=>(take(.15),tr('Du bleibst gesund.','You stay healthy.'))],[['Aussitzen (50 %)','Ride it out (50%)'],()=>Math.random()<.5?tr('Glück gehabt.','Lucky you.'):(addBuff('happy',.5,Y,tr('Krank','Sick')),tr('Es erwischt dich: Glück ×0,5 für ein Jahr.','It gets you: happiness ×0.5 for a year.'))]]},
+ {id:'friend',t:['Ein Freund in Not','A Friend in Need'],x:['Ein alter Schulfreund bittet dich um Geld. Er schwört, es zurückzuzahlen.','An old school friend asks you for money. He swears he’ll pay it back.'],c:()=>S.coins>500,o:[[['Ablehnen','Refuse'],()=>tr('Er geht wortlos.','He leaves without a word.')],[['10 % leihen (60 %)','Lend 10% (60%)'],()=>{const s=take(.1);if(Math.random()<.6){S.coins+=s*2;addBuff('happy',1.3,Y,tr('Freundschaft','Friendship'));return tr('Er zahlt doppelt zurück. Freundschaft zählt.','He pays back double. Friendship counts.')}return tr('Du siehst ihn nie wieder.','You never see him again.')}]]},
+ {id:'hamster',t:['Hamsterfahrt','Foraging Trip'],x:['Mit dem Zug aufs Land, Wertsachen gegen Speck und Eier tauschen.','Take the train to the countryside and trade valuables for bacon and eggs.'],c:()=>yr(1915,1919)||yr(1940,1949),o:[[['Zu Hause bleiben','Stay home'],()=>tr('Der Magen knurrt.','Your stomach growls.')],[['Losfahren (70 %)','Set off (70%)'],()=>{susUp(5);return Math.random()<.7?(addBuff('happy',1.5,Y,tr('Satt','Well fed')),tr('Volle Rucksäcke! Glück ×1,5 für ein Jahr.','Full rucksacks! Happiness ×1.5 for a year.')):(take(.1),tr('Kontrolle am Bahnhof. Alles beschlagnahmt.','Inspection at the station. Everything confiscated.'))}]]},
+ {id:'bomb',t:['Fliegeralarm!','Air Raid!'],x:['Sirenen heulen. Du hast Minuten.','Sirens wail. You have minutes.'],c:()=>yr(1940.5,1945.35),o:[[['Sofort in den Keller','Straight to the cellar'],BOMB],[['Erst Wertsachen retten','Save valuables first'],()=>Math.random()<.5?(addBuff('happy',.5,2*Y,tr('Verletzt','Injured')),tr('Du rettest die Sachen, wirst aber verletzt. Glück ×0,5 für zwei Jahre.','You save your things but are injured. Happiness ×0.5 for two years.')):tr('Du schaffst es mit allem in den Keller.','You make it to the cellar with everything.')]],def:0},
+ {id:'ration',t:['Die Karten reichen nicht','Rations Run Short'],x:['Die Zuteilung ist wieder gekürzt worden.','The allocation has been cut again.'],c:()=>yr(1939.67,1949),o:[[['Gürtel enger schnallen','Tighten your belt'],()=>(addBuff('happy',.8,Y,tr('Hunger','Hunger')),tr('Glück ×0,8 für ein Jahr.','Happiness ×0.8 for a year.'))],[['Auf dem Schwarzmarkt tauschen (10 %)','Trade on the black market (10%)'],()=>(take(.1),susUp(5),tr('Du bekommst Butter und Brot.','You get butter and bread.'))]]},
+ {id:'stock',t:['Ein Tipp vom Bankier','A Tip from the Banker'],x:['„Aktien, mein Lieber! Die steigen immer.“','“Stocks, my friend! They always go up.”'],c:()=>yr(1924,1929.82)&&S.coins>1000,o:[[['Lieber nicht','Better not'],()=>tr('Du bleibst vorsichtig.','You stay cautious.')],[['20 % anlegen (60 %)','Invest 20% (60%)'],()=>{const s=take(.2);if(Math.random()<.6){S.coins+=s*1.8;return tr('Kursgewinn! Fast das Doppelte zurück.','Profit! Almost double back.')}return tr('Der Kurs fällt. Das Geld ist weg.','The price falls. The money is gone.')}]]},
+ {id:'cabaret',t:['Ein Abend im Varieté','A Night at the Cabaret'],x:['Jazz, Tanz und Glitzer – Berlin lässt grüßen.','Jazz, dancing and glitter – greetings from Berlin.'],c:()=>yr(1924,1929.82),o:[[['Hingehen (5 %)','Go (5%)'],()=>(take(.05),addBuff('happy',2,Y,'Charleston'),tr('Glück ×2 für ein Jahr.','Happiness ×2 for a year.'))],[['Lieber sparen','Save instead'],()=>tr('Vielleicht nächstes Mal.','Maybe next time.')]]},
+ {id:'layoff',t:['Entlassungswelle','Wave of Layoffs'],x:['Der Chef verkündet Kürzungen. Wer bleibt, muss mit weniger auskommen.','The boss announces cuts. Whoever stays must make do with less.'],c:()=>yr(1929.82,1933.5)&&['work','trade'].includes(jc()),o:[[['Lohnkürzung hinnehmen','Accept the pay cut'],()=>(addBuff('income',.7,Y,tr('Lohnkürzung','Pay cut')),tr('Einkommen ×0,7 für ein Jahr.','Income ×0.7 for a year.'))],[['Protestieren (50 %)','Protest (50%)'],()=>Math.random()<.5?(addBuff('income',1.3,Y,tr('Durchgesetzt','Prevailed')),tr('Die Belegschaft hält zusammen. Einkommen ×1,3 für ein Jahr.','The workforce sticks together. Income ×1.3 for a year.')):(S.lv[S.job].x=0,tr('Du fliegst raus und verlierst deinen Fortschritt im Beruf.','You are fired and lose your progress in the job.'))]]},
+ {id:'raid',t:['Razzia auf dem Schwarzmarkt','Black Market Raid'],x:['Polizei sperrt den Platz ab.','Police seal off the square.'],c:()=>jc()==='black',o:[[['Bestechen (30 %)','Bribe (30%)'],()=>(take(.3),S.sus=Math.max(0,S.sus-20),tr('Ein Schein wechselt den Besitzer.','A banknote changes hands.'))],[()=>tr('Durch die Hinterhöfe fliehen','Flee through the backyards')+' ('+pct(escChance())+')',()=>Math.random()<escChance()?(addBuff('black',2,Y,tr('Abgebrüht','Hardened')),tr('Entkommen! Schwarzmarkt-XP ×2 für ein Jahr.','Escaped! Black market XP ×2 for a year.')):arrest()]],def:1},
+ {id:'gestapo',t:['Es klingelt um fünf Uhr morgens','A Knock at Five in the Morning'],x:['Zwei Männer in Ledermänteln stehen vor der Tür.','Two men in leather coats stand at the door.'],c:()=>jc()==='res'&&em('sus')>1&&S.sus>30,o:[[()=>tr('Ruhig bleiben','Stay calm')+' ('+pct(escChance())+')',()=>Math.random()<escChance()?(S.sus=Math.max(0,S.sus-30),tr('Sie finden nichts und gehen wieder.','They find nothing and leave.')):(susUp(40),tr('Sie werden misstrauisch. Der Verdacht steigt stark.','They grow suspicious. Suspicion rises sharply.'))],[['Alles Belastende verbrennen','Burn everything incriminating'],()=>(S.lv[S.job].x=0,S.sus=Math.max(0,S.sus-50),tr('Du verlierst deine Unterlagen, aber sie finden nichts.','You lose your papers, but they find nothing.'))]],def:0},
+ {id:'bbc',t:['Feindsender','Enemy Radio'],x:['Ein Nachbar flüstert, dass er abends heimlich die BBC hört.','A neighbor whispers that he secretly listens to the BBC at night.'],c:()=>yr(1939.67,1945.35),o:[[['Nichts wissen wollen','Want to know nothing'],()=>tr('Du schließt die Tür.','You close the door.')],[['Mithören','Listen too'],()=>(susUp(10),addBuff('skill',2,Y,tr('Gut informiert','Well informed')),tr('Du erfährst, wie es wirklich steht. Skill-XP ×2 für ein Jahr.','You learn how things really stand. Skill XP ×2 for a year.'))]]},
+ {id:'care',t:['Ein CARE-Paket','A CARE Package'],x:['Aus Amerika: Kaffee, Schokolade, Milchpulver.','From America: coffee, chocolate, powdered milk.'],c:()=>yr(1946,1950),o:[[['Auspacken','Unpack it'],()=>(S.coins+=Math.max(500,income(S.job)*40),addBuff('happy',1.5,Y,tr('Schokolade','Chocolate')),tr('Ein Fest! Glück ×1,5 für ein Jahr.','A feast! Happiness ×1.5 for a year.'))]],def:0},
+ {id:'order',t:['Ein Großauftrag','A Big Order'],x:['Ein Kunde will gleich für ein ganzes Jahr bestellen – wenn du lieferst.','A customer wants to order for a whole year – if you can deliver.'],c:()=>yf()>=1949,o:[[['Zu riskant','Too risky'],()=>tr('Du bleibst bei deinen Stammkunden.','You stick with your regular customers.')],[['Annehmen (70 %)','Accept (70%)'],()=>Math.random()<.7?(addBuff('income',2,2*Y,tr('Großauftrag','Big order')),tr('Einkommen ×2 für zwei Jahre.','Income ×2 for two years.')):(take(.1),tr('Lieferprobleme – Vertragsstrafe.','Delivery problems – contractual penalty.'))]]}
+];
+const allEv=id=>HIST.find(e=>e.id===id)||EVENTS.find(e=>e.id===id);
+function spawnEvent(){let pool=EVENTS.filter(e=>e.c());if(S.sus>50&&Math.random()<S.sus/150){const p2=pool.filter(e=>e.id==='raid'||e.id==='gestapo');if(p2.length)pool=p2}
+  const e=pool[Math.floor(Math.random()*pool.length)];S.ev=e.id;S.evLeft=EV_TIME;evDirty=true}
+function chooseEvent(i){const e=allEv(S.ev);if(!e)return;const msg=e.o[i][1]();S.ev=null;S.evCount++;log(N(e.t)+': '+msg);toast(msg);evDirty=true;dirty=true}
+
+/* ---------- achievements ---------- */
+const maxSkill=()=>Math.max(...DEF.filter(d=>d.kind==='skill').map(d=>L(d.id)));
+const ACH=[
+ [['Erste Mark','First Mark'],['1 Mark besitzen','Own 1 mark'],()=>S.coins>=100],[['Ein Tausender','A Thousand'],['1.000 Mark besitzen','Own 1,000 marks'],()=>S.coins>=1e5],
+ [['Wohlhabend','Well-off'],['100.000 Mark besitzen','Own 100,000 marks'],()=>S.coins>=1e7],[['Millionär','Millionaire'],['Eine Million besitzen','Own a million'],()=>S.coins>=1e8],
+ [['Meisterbrief','Master’s Certificate'],['Handwerksmeister werden','Become a master craftsman'],()=>U.has('master')],[['Industrieller','Industrialist'],['Den Handel ganz nach oben','Reach the top of trade'],()=>U.has('tycoon')],
+ [['Doktor','Doctor'],['Arzt werden','Become a doctor'],()=>U.has('doctor')],[['Stimme des Jahrhunderts','Voice of the Century'],['Den letzten Beruf freischalten','Unlock the final job'],()=>U.has('voice')],
+ [['Stille Heldin','Silent Hero'],['Fluchthelfer werden','Become an escape helper'],()=>U.has('escape')],[['Gute Zwanziger','Roaring Twenties'],['Die Goldenen Zwanziger erleben','Live to see the Golden Twenties'],()=>yf()>=1924],
+ [['Überlebt','Survivor'],['Den 8. Mai 1945 erleben','Live to see 8 May 1945'],()=>yf()>=1945.35],[['Wirtschaftswunder','Economic Miracle'],['Die Währungsreform erleben','Live to see the currency reform'],()=>yf()>=1948.47],
+ [['Meisterhaft','Masterful'],['Eine Fähigkeit auf Level 100','A skill at level 100'],()=>maxSkill()>=100],[['Lebenslang gelernt','Lifelong Learner'],['Eine Fähigkeit auf Level 500','A skill at level 500'],()=>maxSkill()>=500],
+ [['Hundert Jahre','A Hundred Years'],['100 Jahre alt werden','Reach the age of 100'],()=>S.days>=100*Y],[['Weitergegeben','Passed On'],['Erstes Tagebuch weitergeben','Pass on your first diary'],()=>S.r1>=1],
+ [['Viele Leben','Many Lives'],['10 Tagebücher weitergeben','Pass on 10 diaries'],()=>S.r1>=10],[['Familienchronik','Family Chronicle'],['Erstes Vermächtnis','Earn your first legacy'],()=>S.legTotal>0],
+ [['Drei Lebenswerke','Three Life’s Works'],['3 Lebenswerke vollenden','Complete 3 life’s works'],()=>S.beaten.length>=3],[['Abenteuer Leben','Life’s Adventure'],['50 Ereignisse erleben','Experience 50 events'],()=>S.evCount>=50]
+];
+function checkAch(){ACH.forEach((a,i)=>{if(!S.ach.includes(i)&&a[2]()){S.ach.push(i);toast(tr('Meilenstein: ','Milestone: ')+N(a[0])+tr(' (+3 % alle XP)',' (+3% all XP)'));log(tr('Meilenstein: ','Milestone: ')+N(a[0]))}})}
+
+/* ---------- game loop ---------- */
+let last=performance.now(),evDirty=true,lastEra=null;
+function tick(){
+  const now=performance.now(),dt=Math.min((now-last)/1000,1);last=now;
+  if(S.paused||S.dead||!S.intro)return;
+  const d=speed()*S.gs*dt;
+  S.days+=d;
+  if(S.days>=lifespan()){S.days=lifespan();S.dead=true;S.ev=null;evDirty=true;dirty=true;log(tr('Gestorben mit ','Died at age ')+Math.floor(S.days/Y)+tr(' Jahren.','.'));toast(tr('Dein Leben ist zu Ende …','Your life has ended …'));return}
+  const nb=S.buffs.length;S.buffs=S.buffs.filter(b=>b.u>S.days);if(nb!==S.buffs.length)dirty=true;
+  addXp(S.job,jobXp(S.job)*d);addXp(S.skill,skillXp(S.skill)*d);
+  S.coins+=(income(S.job)-expenses())*d;
+  if(S.coins<0){S.coins=0;S.prop='none';S.items=[];toast(tr('Pleite! Du landest im Notquartier.','Broke! You end up in an emergency shelter.'));log(tr('Pleite gegangen.','Went broke.'));dirty=true}
+  S.sus=Math.max(0,Math.min(100,S.sus+susRate()*d));
+  if(S.sus>=100){const m=arrest();log(m);toast(m);dirty=true}
+  if(S.fight){const b=nextWork();if(!b)S.fight=false;else{if(S.bhp==null)S.bhp=b.hp;S.bhp=Math.min(b.hp,S.bhp-(power()-b.hp*REGEN)*d);
+    if(S.bhp<=0){S.beaten.push(b.id);S.bhp=null;log(tr('Lebenswerk vollendet: ','Life’s work completed: ')+N(b.name));toast(tr('Vollendet: ','Completed: ')+N(b.name)+'!');dirty=true;
+      if(b.k==='win'){S.won=true;S.fight=false;toast(tr('Dein Jahrhundert ist erzählt. Du hast gewonnen!','Your century has been told. You have won!'))}}}}
+  const h=HIST.find(x=>!S.hist.includes(x.id)&&yf()>=x.at);
+  if(S.ev){S.evLeft-=dt;if(S.evLeft<=0){const e=allEv(S.ev);if(e.def!=null)chooseEvent(e.def);else{log(tr('Verpasst: ','Missed: ')+N(e.t));S.ev=null;evDirty=true}}}
+  else if(h){S.hist.push(h.id);S.ev=h.id;S.evLeft=60;evDirty=true}
+  else if(S.days>=S.nextEv){spawnEvent();S.nextEv=S.days+250+Math.random()*350}
+  const en=era()[0];if(en!==lastEra){if(lastEra!=null)log(tr('Neue Epoche: ','New era: ')+N(era()[1]));lastEra=en;dirty=true}
+  checkUnlocks();
+  if(S.ap)autoPromote();if(S.al)autoLearn();if(S.ah)autoHome();
+}
+function autoPromote(){const c=jc();const best=DEF.filter(d=>d.cat===c&&U.has(d.id)).pop();if(best&&best.id!==S.job){S.job=best.id;log(tr('Befördert: ','Promoted: ')+N(best.name))}}
+function alPick(){
+  const sel=DEF.filter(d=>d.kind==='skill'&&U.has(d.id)&&S.sel[d.id]);
+  if(sel.length){let pick=null,r=Infinity;for(const d of sel){const t=S.tgt[d.id]||0;if(t&&L(d.id)>=t)continue;const q=L(d.id)/(t||1000);if(q<r){r=q;pick=d.id}}return pick||'done'}
+  return null}
+function autoLearn(){
+  let pick=alPick();if(pick==='done')return;
+  if(!pick){let gap=Infinity;
+    for(const g of [...CATS.jobs,...CATS.skills]){const lock=DEF.find(d=>d.cat===g[0]&&!U.has(d.id));if(!lock)continue;
+      for(const q of lock.req)if(E[q[0]]&&E[q[0]].kind==='skill'&&U.has(q[0])&&!met(q)){const gp=q[1]-L(q[0]);if(gp<gap){gap=gp;pick=q[0]}}}}
+  if(pick)S.skill=pick;
+}
+function autoHome(){const inc=income(S.job);let best=null;for(const d of DEF)if(d.kind==='prop'&&U.has(d.id)&&expFor(d.id,S.items)<=inc*.7)best=d.id;if(best&&best!==S.prop){S.prop=best;dirty=true}}
+
+/* ---------- rebirth ---------- */
+function resetLife(){S.coins=up('start')?100*Math.pow(10,up('start')):0;S.days=START;S.job='errand';S.skill='focus';S.prop='none';S.items=[];S.dead=false;S.buffs=[];S.ev=null;S.hist=[];S.sus=0;S.nextEv=START+200;S.bhp=null;evDirty=true;defaultUnl();dirty=true}
+function rebirth1(){for(const id in S.lv){const o=S.lv[id];o.m=Math.max(o.m,o.l);o.l=0;o.x=0}S.r1++;log(tr('Tagebuch Nr. ','Diary no. ')+S.r1+tr(' weitergegeben',' passed on'));resetLife();S.tab='jobs';toast(tr('Ein neues Kind des Jahrhunderts liest dein Tagebuch …','A new child of the century reads your diary …'));save()}
+function rebirth2(){const g=legGain();S.leg+=g;S.legTotal+=g;for(const id in S.lv)S.lv[id]={l:0,x:0,m:0};S.r2++;log(tr('Familienchronik geschrieben: +','Family chronicle written: +')+g+tr(' Vermächtnis',' legacy'));resetLife();S.tab='legacy';toast(tr('Deine Familienchronik lebt weiter.','Your family chronicle lives on.'));save()}
+
+/* ---------- formatting ---------- */
+const SUF={de:['','Tsd.','Mio.','Mrd.','Bio.','Brd.','Trio.','Trd.','Quadr.','Quadrd.','Quint.'],en:['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No']};
+const dec=s=>LANG==='en'?s:s.replace('.',',');
+function fmt(n){if(!isFinite(n))return '∞';if(n<1000)return n<10?dec(n.toFixed(1)):Math.floor(n)+'';const sf=SUF[LANG];let i=0;while(n>=1000&&i<sf.length-1){n/=1000;i++}return dec(n.toFixed(n<10?2:n<100?1:0))+' '+sf[i]}
+function money(c){const neg=c<0;c=Math.abs(c);const pre=neg?'−':'';const [cn,u]=cur();const mk=Math.floor(c/100),pf=Math.floor(c%100),pfu=tr('Pf','pf');
+  if(mk<1)return pre+`<span class="m cK" title="Pfennig"><i class=coin></i>${pf} ${pfu}</span>`;
+  if(mk>=1e6)return pre+`<span class="m cG" title="${cn}"><i class=coin></i>${fmt(mk)} ${u}</span>`;
+  return pre+`<span class="m ${mk>=1e4?'cG':'cS'}" title="${cn}"><i class=coin></i>${mk.toLocaleString(LANG==='en'?'en-US':'de-DE')} ${u}</span>`+(mk<1e4?`<span class="m cK" title="Pfennig"><i class=coin></i>${pf} ${pfu}</span>`:'')}
+const yrs=d=>Math.floor(d/Y);
+const num=v=>dec(v.toFixed(2));
+const effText=d=>'×'+num(eff(d.id))+' '+N(d.desc);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- view ---------- */
+const $=id=>document.getElementById(id),view=$('view');
+let refs=[],reqRefs=[],lastTab=null;
+function applyStatic(){document.documentElement.lang=LANG;document.title=tr('Jahrhundertkind – Idle-Spiel inspiriert von Progress Knight','Child of the Century – Idle Game inspired by Progress Knight');
+  document.querySelectorAll('[data-t]').forEach(el=>{const [de,en]=el.dataset.t.split('|');el.textContent=LANG==='en'?en:de})}
+function reqText(d){return d.req.filter(r=>!met(r)).map(r=>r[0]==='$'?money(r[1]):r[0]==='leg'?`${tr('Vermächtnis','Legacy')} ${fmt(S.legTotal)}/${r[1]}`:r[0]==='year'?`${tr('Jahr','Year')} ${r[1]}`:`${nm(r[0])} ${L(r[0])}/${r[1]}`).join(' · ')}
+const rowHtml=d=>`<tr data-id="${d.id}" tabindex="0"><td class=nm><div class=bar><i></i><span>${N(d.name)}</span></div></td><td class=lv></td><td class=a></td><td class=xd></td><td class=xl></td><td class=mx></td>${d.kind==='skill'?`<td><input class=ck type=checkbox data-sel="${d.id}" ${S.sel[d.id]?'checked':''} aria-label="${N(d.name)} auto"></td><td><input class=tg type=number min=0 inputmode=numeric data-tgt="${d.id}" value="${S.tgt[d.id]||''}" placeholder="–" aria-label="${tr('Ziel-Level','Target level')} ${N(d.name)}"></td>`:''}</tr>`;
+const shopRow=d=>`<tr data-id="${d.id}" tabindex="0"><td class=nm><div class=bar><i style="width:100%;opacity:0"></i><span>${N(d.name)}</span></div></td><td>${d.kind==='prop'?'×'+dec(String(d.happy))+' '+tr('Glück','Happiness'):N(d.desc)}</td><td class=a></td></tr>`;
+function catBlock(c,name,col,head,rowFn,hint){
+  const list=DEF.filter(d=>d.cat===c),un=list.filter(d=>U.has(d.id)),lock=list.find(d=>!U.has(d.id));
+  const m=em(c);const mod=CATS.jobs.some(x=>x[0]===c)&&m!==1?` <span style="font:500 14px 'Alegreya Sans';color:${m>1?'#9fd38a':'#ff8f7f'}">${tr('Epoche: Lohn','Era: pay')} ×${num(m)}</span>`:'';
+  return `<section class=cat style="--c:var(${col})"><h3>${N(name)}${mod}</h3>${hint?`<p class=hint>${N(hint)}</p>`:''}<div class=scroll><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${un.map(rowFn).join('')}${lock?`<tr class=req><td colspan=${head.length} data-req="${lock.id}"></td></tr>`:''}</tbody></table></div></section>`}
+function build(){
+  const t=S.tab;let h='';
+  if(t==='jobs')h=CATS.jobs.map(([c,n,col,hint])=>catBlock(c,n,col,[tr('Beruf','Job'),'Level',tr('Lohn/Tag','Pay/day'),tr('XP/Tag','XP/day'),tr('XP übrig','XP left'),tr('Max-Lvl','Max lvl')],rowHtml,hint)).join('');
+  else if(t==='skills')h=`<div class=txt><p>${tr('<b>Auto-Lernen:</b> Hake in der Spalte „Auto“ an, welche Fähigkeiten automatisch gelernt werden sollen, und trag unter „Ziel“ ein, bis zu welchem Level (leer = ohne Grenze). Auto-Lernen wechselt immer zu der angehakten Fähigkeit, die prozentual am weitesten von ihrem Ziel entfernt ist. Ist nichts angehakt, lernt es, was für die nächste Freischaltung fehlt. Auswahl und Ziele bleiben auch im nächsten Leben erhalten.',
+    '<b>Auto-learn:</b> Tick the skills you want to learn automatically in the “Auto” column, and enter a target level under “Target” (empty = no limit). Auto-learn always switches to the ticked skill that is furthest from its target in percent. If nothing is ticked, it learns whatever the next unlock needs. Selection and targets carry over to your next life.')}</p>
+    <div class=row><button class=btn data-act="selAll">${tr('Alle anhaken','Tick all')}</button><button class=btn data-act="selNone">${tr('Keine anhaken','Untick all')}</button><span id=alInfo style="color:var(--mute)"></span></div>
+    <div class=row><label for=allT>${tr('Alle freigeschalteten Ziele setzen auf','Set all unlocked targets to')}</label><input class=tg id=allT type=number min=0 inputmode=numeric placeholder="${tr('z. B. 50','e.g. 50')}"><button class=btn data-act="allT">${tr('Übernehmen','Apply')}</button><button class=btn data-act="clrT">${tr('Alle Ziele löschen','Clear all targets')}</button></div></div>`+
+    CATS.skills.filter(c=>c[0]!=='legS'||S.legTotal>0).map(([c,n,col])=>catBlock(c,n,col,[tr('Fähigkeit','Skill'),'Level',tr('Effekt','Effect'),tr('XP/Tag','XP/day'),tr('XP übrig','XP left'),tr('Max-Lvl','Max lvl'),'Auto',tr('Ziel','Target')],rowHtml)).join('');
+  else if(t==='shop')h=catBlock('prop',['Unterkunft (eine aktiv)','Housing (one active)'],'--gold',[tr('Unterkunft','Housing'),tr('Effekt','Effect'),tr('Kosten/Tag','Cost/day')],shopRow)+catBlock('item',['Besitz (beliebig viele)','Belongings (any number)'],'--work',[tr('Gegenstand','Item'),tr('Effekt','Effect'),tr('Kosten/Tag','Cost/day')],shopRow);
+  else if(t==='boss'){const nb=nextWork();h=`<div class=txt><h2>${tr('Lebenswerke','Life’s Works')}</h2><p>${tr(`Lebenswerke sind große Vorhaben, die du neben deiner Arbeit verfolgst. Deine Tatkraft wächst mit der Summe all deiner Level, mit Führung und mit Mut. Jedes Vorhaben verliert ${pct(REGEN)} seines Fortschritts pro Tag, wenn du nicht genug Tatkraft aufbringst. Vollendete Lebenswerke bleiben für immer – auch in jedem neuen Leben.`,
+    `Life’s works are great undertakings you pursue alongside your job. Your drive grows with the sum of all your levels, with leadership and with courage. Each project loses ${pct(REGEN)} of its progress per day if your drive isn’t enough. Completed works last forever – in every new life too.`)}</p>
+    <p>${tr('Deine Tatkraft','Your drive')}: <b id=pw></b> ${tr('pro Tag','per day')} ${nb?`· ${tr('Widerstand von','Resistance of')} „${N(nb.name)}“: <b>${fmt(nb.hp*REGEN)}</b> ${tr('pro Tag','per day')}`:''}</p>
+    ${nb?`<div class=row><button class="btn${S.fight?' on':''}" data-act="fight">${S.fight?tr('Vorhaben pausieren','Pause project'):'„'+N(nb.name)+'“ '+tr('beginnen','– start')}</button><span id=eta style="color:var(--mute)"></span></div>`:`<p><b>${tr('Alle Lebenswerke vollendet.','All life’s works completed.')}</b></p>`}</div>
+    <div class=grid>${WORKS.map(b=>{const done=S.beaten.includes(b.id),c=b===nb;return `<div class="card ${done?'ok':c?'':'no'}"><b>${N(b.name)}</b><small>${N(b.txt)}</small><small>${tr('Umfang','Size')} ${fmt(b.hp)}</small><span>${tr('Belohnung','Reward')}: ${N(b.desc)}${done?' ✓':''}</span></div>`}).join('')}</div>`}
+  else if(t==='diary')h=`<div class=txt><h2>${tr('Das Tagebuch','The Diary')}</h2>
+    <p>${tr('Mit 25 hast du begonnen, Tagebuch zu schreiben – über alles, was du erlebt und gelernt hast.','At 25 you began keeping a diary – about everything you lived through and learned.')}</p>
+    <p>${tr('Ab <b>50 Jahren</b> kannst du es weitergeben. Ein anderes Kind, ebenfalls 1900 geboren, findet es und beginnt sein Leben mit deinem Wissen. Geld, Besitz und Level gehen verloren, aber jedes erreichte Max-Level gibt im neuen Leben dauerhaft +10 % XP auf diesen Beruf oder diese Fähigkeit.','From <b>age 50</b> you can pass it on. Another child, also born in 1900, finds it and begins life with your knowledge. Money, belongings and levels are lost, but every max level reached gives a permanent +10% XP to that job or skill in the new life.')}</p>
+    <div class=row><button class=btn data-act="r1" id=r1Btn></button></div>
+    <div id=legPart hidden><p>${tr('Wer <b>90 Jahre</b> alt wird, kann eine Familienchronik schreiben. Dabei gehen auch alle Max-Level verloren, aber du erhältst <b>Vermächtnis</b> – für dauerhafte Verbesserungen und die Vermächtnis-Künste. Mehr Level insgesamt bedeuten mehr Vermächtnis.','Whoever reaches <b>age 90</b> can write a family chronicle. All max levels are lost too, but you gain <b>legacy</b> – for permanent upgrades and the legacy arts. More total levels mean more legacy.')} ${tr('Gewinn jetzt','Gain now')}: <b id=lg></b>.</p>
+    <div class=row><button class=btn data-act="r2" id=r2Btn style="border-color:var(--leg)">${tr('Familienchronik schreiben','Write family chronicle')}</button></div></div></div>`;
+  else if(t==='legacy')h=`<div class=txt><h2>${tr('Vermächtnis','Legacy')}</h2><p>${tr('Verfügbar','Available')}: <b id=legAv style="color:var(--leg)"></b> · ${tr('Insgesamt','Total')}: ${fmt(S.legTotal)} ${tr('(bestimmt die Freischaltungen und verstärkt die Vermächtnis-Künste).','(determines unlocks and boosts the legacy arts).')}</p></div>
+    <div class=grid>${UPS.map(u=>`<div class=card><b>${N(u.name)} <small>${tr('Stufe','Level')} ${up(u.id)}</small></b><small>${N(u.desc)}</small><button class=btn data-act="buy" data-u="${u.id}">${tr('Kaufen','Buy')}: ${fmt(upCost(u))} ${tr('Vermächtnis','legacy')}</button></div>`).join('')}</div>`;
+  else if(t==='chron')h=`<div class=txt><h2>${tr('Zeitleiste','Timeline')}</h2><div class=tl>${ERAS.map(e=>`<div class="${e===era()?'now':''}"><b>${Math.floor(e[0])}</b><span><b style="color:var(--ink)">${N(e[1])}</b> – ${N(e[2])}</span></div>`).join('')}</div></div>
+    <div class=txt>${S.won?`<p style="color:var(--gold)"><b>${tr('Dein Jahrhundert ist erzählt. Du hast das Spiel gewonnen.','Your century has been told. You have won the game.')}</b></p>`:''}<h2>${tr('Meilensteine','Milestones')} ${S.ach.length}/${ACH.length}</h2><p>${tr('Jeder gibt dauerhaft +3 % auf alle XP.','Each gives a permanent +3% to all XP.')}</p></div>
+    <div class=grid>${ACH.map((a,i)=>`<div class="card ${S.ach.includes(i)?'ok':'no'}"><b>${N(a[0])}</b><small>${N(a[1])}</small></div>`).join('')}</div>
+    <div class=txt><h2>${tr('Lebenslauf','Life story')}</h2><div class=log>${S.log.length?S.log.map(l=>`<div><b>${esc(l.d)}:</b> ${esc(l.m)}</div>`).join(''):`<div>${tr('Noch ist nichts geschehen.','Nothing has happened yet.')}</div>`}</div></div>`;
+  else if(t==='help')h=`<div class=txt><h2>${tr('So geht’s','How to play')}</h2><ul class=rules>${[...RULES,...RULES2].map(x=>`<li>${N(x)}</li>`).join('')}</ul></div>`;
+  else h=`<div class=txt><h2>${tr('Optionen','Settings')}</h2>
+    <p>${tr('Sprache','Language')}:</p>
+    <div class=row><button class="btn${LANG==='en'?' on':''}" data-act="lang" data-v="en">English</button><button class="btn${LANG==='de'?' on':''}" data-act="lang" data-v="de">Deutsch</button></div>
+    <p>${tr('Spieltempo (zusätzlich zu Routine)','Game speed (on top of Routine)')}:</p>
+    <div class=row>${[1,2,5,10].map(g=>`<button class="btn${S.gs===g?' on':''}" data-act="gs" data-v="${g}">${g}×</button>`).join('')}</div>
+    <p>${tr('Der Spielstand wird alle 10 Sekunden in diesem Browser gespeichert. Für eine Sicherung kopierst du den Exporttext.','Your progress is saved in this browser every 10 seconds. To make a backup, copy the export text.')}</p>
+    <div class=row><button class=btn data-act="save">${tr('Jetzt speichern','Save now')}</button><button class=btn data-act="export">${tr('Export anzeigen','Show export')}</button><button class=btn data-act="copy">${tr('Kopieren','Copy')}</button><button class=btn data-act="import">${tr('Importieren','Import')}</button></div>
+    <textarea id=io placeholder="${tr('Exporttext hier einfügen, dann „Importieren“','Paste export text here, then “Import”')}"></textarea>
+    <div class=row><button class=btn data-act="reset" style="border-color:var(--res)">${tr('Spielstand löschen','Delete save')}</button></div>
+    <p style="color:var(--mute)">${tr('Weitergegebene Tagebücher','Diaries passed on')}: ${S.r1} · ${tr('Familienchroniken','Family chronicles')}: ${S.r2} · ${tr('Verhaftungen','Arrests')}: ${S.arrests} · ${tr('Ereignisse','Events')}: ${S.evCount} · ${tr('Leertaste = Pause','Space = pause')}</p></div>`;
+  view.innerHTML=h;
+  refs=[...view.querySelectorAll('tr[data-id]')].map(tr=>({tr,d:E[tr.dataset.id],i:tr.querySelector('.bar i'),lv:tr.querySelector('.lv'),a:tr.querySelector('.a'),xd:tr.querySelector('.xd'),xl:tr.querySelector('.xl'),mx:tr.querySelector('.mx')}));
+  reqRefs=[...view.querySelectorAll('[data-req]')].map(td=>({td,d:E[td.dataset.req]}));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  dirty=false;lastTab=t;
+}
+const optLabel=o=>typeof o[0]==='function'?o[0]():N(o[0]);
+function buildEvent(){const b=$('evBox');evDirty=false;if(!S.ev){b.innerHTML='';return}const e=allEv(S.ev),hist=HIST.includes(e);
+  b.innerHTML=`<div class="ev${hist?' hist':''}"><small>${hist?tr('Geschichte · ','History · '):''}${dateText()}</small><h3>${N(e.t)}</h3><p>${N(e.x)}</p><div class=row>${e.o.map((o,i)=>`<button class=btn data-act="ev" data-i="${i}">${optLabel(o)}</button>`).join('')}</div><div class=tm><i id=evT></i></div></div>`}
+const BUFFN={skill:['Skill-XP','Skill XP'],job:['Arbeits-XP','Job XP'],income:['Einkommen','Income'],happy:['Glück','Happiness'],res:['Widerstand-XP','Resistance XP'],black:['Schwarzmarkt-XP','Black market XP'],power:['Tatkraft','Drive'],all:['alle XP','all XP']};
+let frame=0;
+function update(){
+  const typing=document.activeElement&&document.activeElement.matches('input.tg')&&view.contains(document.activeElement);
+  if(lastTab!==S.tab||(dirty&&!typing))build();
+  if(evDirty)buildEvent();
+  $('intro').hidden=S.intro;
+  if(!S.intro&&$('introL').dataset.l!==LANG){$('introL').dataset.l=LANG;$('introT').textContent=tr('Willkommen, Kind des Jahrhunderts','Welcome, child of the century');
+    $('introL').innerHTML=RULES.map(x=>`<li>${N(x)}</li>`).join('');$('introOk').textContent=tr('Los geht’s','Let’s go');$('introLang').textContent=LANG==='en'?'Deutsch':'English'}
+  if(S.ev&&$('evT'))$('evT').style.width=(S.evLeft/(HIST.some(h=>h.id===S.ev)?60:EV_TIME)*100)+'%';
+  const life=lifespan(),net=income(S.job)-expenses(),e=era();
+  $('eraName').textContent=N(e[1]);$('eraText').textContent=N(e[2]);
+  $('date').textContent=dateText();
+  $('age').textContent=`${yrs(S.days)} ${tr('Jahre','years')}`;
+  $('agebar').style.width=(S.days/life*100)+'%';
+  $('life').textContent=`${yrs(life)} ${tr('Jahre','years')}`;
+  if(frame%2===0){$('coins').innerHTML=money(S.coins);$('inc').innerHTML=money(income(S.job));$('exp').innerHTML=money(expenses());
+    $('net').innerHTML=`<span class="${net<0?'neg':''}">${net<0?'':'+'}${money(net)}</span>`;
+    $('curLegend').textContent=tr(`Währung: ${cur()[0]} · 100 Pfennig = 1 ${cur()[1]}`,`Currency: ${cur()[0]} · 100 pfennig = 1 ${cur()[1]}`)}
+  $('happy').textContent='×'+num(happiness());
+  const sr=susRate();$('susT').textContent=Math.floor(S.sus)+(LANG==='en'?'%':' %')+(sr>0?' ▲':S.sus>0?' ▼':'');$('susbar').style.width=S.sus+'%';
+  $('speed').textContent=`${fmt(speed()*S.gs)} ${tr('Tage/Sek.','days/sec')}`;
+  $('legBox').hidden=S.legTotal<=0;$('leg').textContent=fmt(S.leg);
+  $('jb').style.setProperty('--c',`var(${catColor(jc())})`);
+  $('jbar').style.width=(S.lv[S.job].x/maxXp(S.job)*100)+'%';$('jname').textContent=`${nm(S.job)} – Lvl ${L(S.job)}`;
+  $('sb').style.setProperty('--c',`var(${catColor(E[S.skill].cat)})`);
+  $('sbar').style.width=(S.lv[S.skill].x/maxXp(S.skill)*100)+'%';$('sname').textContent=`${nm(S.skill)} – Lvl ${L(S.skill)}${S.tgt[S.skill]?' / '+S.tgt[S.skill]:''}`;
+  const nb=nextWork();$('fightBox').hidden=!(S.fight&&nb);
+  if(S.fight&&nb){const hp=S.bhp??nb.hp;$('fbar').style.width=((1-hp/nb.hp)*100)+'%';$('fname').textContent=N(nb.name)+' – '+pct(1-hp/nb.hp)}
+  $('home').textContent=nm(S.prop)+(S.items.length?` + ${S.items.length}`:'');
+  $('buffBox').hidden=!S.buffs.length;
+  if(frame%10===0)$('buffs').innerHTML=S.buffs.map(b=>`<span>${esc(b.n)}: ×${num(b.m)} ${N(BUFFN[b.k])} · ${tr('noch','left:')} ${num((b.u-S.days)/Y)} ${tr('J.','yrs')}</span>`).join('');
+  $('pauseBtn').textContent=S.paused?tr('Fortsetzen','Resume'):'Pause';$('pauseBtn').classList.toggle('on',S.paused);$('pauseBtn').disabled=S.dead;
+  $('apBtn').classList.toggle('on',S.ap);$('alBtn').classList.toggle('on',S.al);$('ahBtn').classList.toggle('on',S.ah);
+  $('diaryTab').hidden=!(S.days>=25*Y||S.r1>0||S.r2>0);$('legTab').hidden=S.legTotal<=0;
+  $('deadBox').hidden=!S.dead;
+  for(const r of refs){const d=r.d;
+    if(d.kind==='job'||d.kind==='skill'){const o=S.lv[d.id],mx=maxXp(d.id);
+      r.tr.classList.toggle('cur',d.id===S.job||d.id===S.skill);
+      if(d.kind==='skill')r.tr.classList.toggle('reached',!!S.tgt[d.id]&&o.l>=S.tgt[d.id]);
+      r.i.style.width=(o.x/mx*100)+'%';
+      if(frame%4===0){r.lv.textContent=o.l;r.a.innerHTML=d.kind==='job'?money(income(d.id)):effText(d);r.xd.textContent=fmt(d.kind==='job'?jobXp(d.id):skillXp(d.id));r.xl.textContent=fmt(mx-o.x);r.mx.textContent=o.m}
+    }else{r.tr.classList.toggle('cur',d.id===S.prop||S.items.includes(d.id));if(frame%20===0)r.a.innerHTML=money(d.cost)}
+  }
+  if(frame%4===0){for(const r of reqRefs)r.td.innerHTML=`${tr('Nächste Freischaltung','Next unlock')}: <b>${N(r.d.name)}</b> – ${tr('benötigt','requires')} ${reqText(r.d)}`;
+    if(S.tab==='boss'&&$('pw')){$('pw').textContent=fmt(power());const el=$('eta');if(el&&nb){const n2=power()-nb.hp*REGEN;el.textContent=n2<=0?tr('Noch zu groß – du brauchst mehr Tatkraft.','Still too big – you need more drive.'):tr('Geschätzte Dauer: ','Estimated time: ')+fmt((S.bhp??nb.hp)/n2/Y)+' '+tr('Jahre','years')}}
+    if(S.tab==='skills'&&$('alInfo')){const p=alPick();$('alInfo').textContent=p==='done'?tr('Alle angehakten Ziele erreicht.','All ticked targets reached.'):p?tr('Als Nächstes: ','Next up: ')+nm(p):tr('Nichts angehakt – lernt für Freischaltungen.','Nothing ticked – learning for unlocks.')}
+    if(S.tab==='diary'){const ok=S.days>=50*Y;$('r1Btn').disabled=!ok;$('r1Btn').textContent=tr('Tagebuch weitergeben','Pass on the diary')+(ok?'':tr(' (ab 50)',' (from 50)'));
+      $('legPart').hidden=!(S.days>=90*Y||S.r2>0);$('r2Btn').disabled=S.days<90*Y;$('lg').textContent=fmt(legGain())}
+    if(S.tab==='legacy'&&$('legAv'))$('legAv').textContent=fmt(S.leg);
+  }
+  if(frame%20===0)checkAch();
+  frame++;
+}
+
+/* ---------- saving ---------- */
+const serialize=()=>(S.unl=[...U],S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(serialize()))}catch(e){}}
+function loadObj(o){S=Object.assign(fresh(),{intro:true},o);initLv();defaultUnl();for(const id of (o.unl||[]))if(E[id])U.add(id);checkUnlocks();dirty=true;evDirty=true}
+setInterval(save,10000);
+document.addEventListener('visibilitychange',save);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3500)}
+
+/* ---------- input ---------- */
+function pickRow(row){const d=E[row.dataset.id];if(!U.has(d.id))return;
+  if(d.kind==='job')S.job=d.id;else if(d.kind==='skill')S.skill=d.id;else if(d.kind==='prop')S.prop=d.id;
+  else S.items=S.items.includes(d.id)?S.items.filter(i=>i!==d.id):[...S.items,d.id];update()}
+let resetArm=false;
+const encode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(serialize()))));
+document.addEventListener('click',ev=>{
+  if(ev.target.closest('input,textarea,label'))return;
+  const tab=ev.target.closest('[data-tab]');if(tab){S.tab=tab.dataset.tab;update();return}
+  const row=ev.target.closest('tr[data-id]');if(row){pickRow(row);return}
+  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='pause')S.paused=!S.paused;
+  else if(a==='ap')S.ap=!S.ap;else if(a==='al')S.al=!S.al;else if(a==='ah')S.ah=!S.ah;
+  else if(a==='ev')chooseEvent(+b.dataset.i);
+  else if(a==='fight'){S.fight=!S.fight;dirty=true}
+  else if(a==='r1'&&S.days>=50*Y)rebirth1();
+  else if(a==='r2'&&S.days>=90*Y)rebirth2();
+  else if(a==='introOk'){S.intro=true;last=performance.now();save()}
+  else if(a==='introLang'){LANG=LANG==='en'?'de':'en';try{localStorage.setItem(LKEY,LANG)}catch(e){}applyStatic();dirty=true;evDirty=true}
+  else if(a==='lang'){LANG=b.dataset.v;try{localStorage.setItem(LKEY,LANG)}catch(e){}applyStatic();dirty=true;evDirty=true}
+  else if(a==='buy'){const u=UPS.find(x=>x.id===b.dataset.u),c=upCost(u);if(S.leg>=c){S.leg-=c;S.up[u.id]=up(u.id)+1;log(tr('Gekauft: ','Bought: ')+N(u.name)+' '+tr('Stufe','level')+' '+S.up[u.id])}else toast(tr('Nicht genug Vermächtnis.','Not enough legacy.'));dirty=true}
+  else if(a==='selAll'){for(const d of DEF)if(d.kind==='skill'&&U.has(d.id))S.sel[d.id]=true;dirty=true}
+  else if(a==='selNone'){S.sel={};dirty=true}
+  else if(a==='allT'){const v=Math.max(0,parseInt($('allT').value)||0);for(const d of DEF)if(d.kind==='skill'&&U.has(d.id))S.tgt[d.id]=v;dirty=true;toast(v?tr('Alle Ziele auf Level ','All targets set to level ')+v+tr(' gesetzt.','.'):tr('Ziele gelöscht.','Targets cleared.'))}
+  else if(a==='clrT'){S.tgt={};dirty=true;toast(tr('Alle Ziele gelöscht.','All targets cleared.'))}
+  else if(a==='gs'){S.gs=+b.dataset.v;dirty=true}
+  else if(a==='save'){save();toast(tr('Gespeichert.','Saved.'))}
+  else if(a==='export')$('io').value=encode();
+  else if(a==='copy'){$('io').value=encode();navigator.clipboard?.writeText($('io').value).then(()=>toast(tr('In die Zwischenablage kopiert.','Copied to clipboard.')),()=>toast(tr('Kopieren nicht möglich – markiere den Text manuell.','Copy failed – select the text manually.')))}
+  else if(a==='import'){try{loadObj(JSON.parse(decodeURIComponent(escape(atob($('io').value.trim())))));save();toast(tr('Spielstand geladen.','Save loaded.'))}catch(e){toast(tr('Ungültiger Exporttext.','Invalid export text.'))}}
+  else if(a==='reset'){if(!resetArm){resetArm=true;b.textContent=tr('Wirklich löschen? Nochmal klicken','Really delete? Click again');setTimeout(()=>{resetArm=false;if(b.isConnected)b.textContent=tr('Spielstand löschen','Delete save')},4000)}else{S=fresh();initLv();defaultUnl();try{localStorage.removeItem(KEY)}catch(e){}resetArm=false;dirty=true;evDirty=true;log(tr('Ein neues Leben beginnt.','A new life begins.'));toast(tr('Neues Spiel gestartet.','New game started.'))}}
+  update();
+});
+document.addEventListener('change',ev=>{const t=ev.target;
+  if(t.matches('[data-sel]')){if(t.checked)S.sel[t.dataset.sel]=true;else delete S.sel[t.dataset.sel]}
+  if(t.matches('[data-tgt]')){const v=Math.max(0,parseInt(t.value)||0);if(v)S.tgt[t.dataset.tgt]=v;else delete S.tgt[t.dataset.tgt]}});
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'&&ev.target.matches('tr[data-id]')){pickRow(ev.target);return}
+  if(ev.key==='Enter'&&ev.target.matches('input.tg'))ev.target.blur();
+  if(ev.code==='Space'&&!ev.target.matches('input,textarea,button,tr')){ev.preventDefault();if(!S.dead)S.paused=!S.paused;update()}
+});
+
+/* ---------- start ---------- */
+initLv();defaultUnl();
+try{const raw=localStorage.getItem(KEY);if(raw)loadObj(JSON.parse(raw))}catch(e){}
+applyStatic();
+if(!S.log.length)log(tr('Ein neues Leben beginnt in einer deutschen Industriestadt.','A new life begins in a German industrial town.'));
+lastEra=era()[0];
+update();
+setInterval(()=>{tick();update()},1000/TPS);
+}
+</script>
+</body>
+</html>
